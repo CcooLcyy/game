@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#141715">
+    <meta name="description" content="向地下钻探，回收矿石，升级设备并建设自动采矿站。">
+    <link rel="icon" type="image/png" href="%BASE_URL%icons/drill-192.png">
+    <link rel="apple-touch-icon" href="%BASE_URL%icons/drill-180.png">
+    <link rel="manifest" href="%BASE_URL%manifest.webmanifest">
+    <title>深井钻探</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true"></span>
+          <h1>深井钻探</h1>
+          <small class="version" id="version"></small>
+        </div>
+        <p id="save-status" class="save-status">本地存档</p>
+      </div>
+    </header>
+
+    <main class="game-layout">
+      <section class="panel well" aria-labelledby="well-title">
+        <div class="panel-heading well-heading">
+          <h2 id="well-title">钻探</h2>
+          <span class="layer-status" id="layer">普通岩层</span>
+        </div>
+        <div class="reading">
+          <div>
+            <p class="label">当前深度</p>
+            <p class="depth"><span id="depth">0.0</span> <span class="unit">米</span></p>
+          </div>
+          <div class="speed">
+            <p class="label">钻速</p>
+            <p><span id="speed">1.0</span> <span class="unit">米/秒</span></p>
+          </div>
+        </div>
+        <div class="well-view" id="well-view" aria-hidden="true">
+          <div class="rock-texture" id="rock-texture"></div>
+          <div class="shaft"></div>
+          <div class="ruler" id="ruler"></div>
+          <div class="cable"></div>
+          <div class="drill">
+            <span class="drill-cap"></span>
+            <span class="drill-body"></span>
+            <span class="drill-tip"></span>
+          </div>
+        </div>
+        <div class="well-footer">
+          <div class="batch-heading">
+            <p>下一批矿石</p>
+            <p id="batch-label" class="mono">0 / 10 米</p>
+          </div>
+          <div class="progress-track" aria-hidden="true"><div id="batch-progress" class="progress-value"></div></div>
+          <p class="objective"><strong id="goal-title">当前目标</strong><span id="goal-text">钻至 100 米，解锁铜矿</span></p>
+        </div>
+      </section>
+
+      <section class="panel resources" aria-labelledby="resources-title">
+        <div class="panel-heading"><h2 id="resources-title">库存</h2></div>
+        <dl class="inventory">
+          <div class="inventory-item ore">
+            <dt>普通矿石</dt>
+            <dd id="ore">0</dd>
+          </div>
+          <div class="inventory-item copper" id="copper-item" data-locked="true">
+            <dt>铜矿</dt>
+            <dd id="copper">—</dd>
+          </div>
+          <div class="inventory-item parts" id="parts-item" data-locked="true">
+            <dt>零件</dt>
+            <dd id="parts">—</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="panel upgrades" aria-labelledby="upgrades-title">
+        <div class="panel-heading"><h2 id="upgrades-title">设备升级</h2></div>
+        <div class="actions">
+          <button type="button" class="action" id="upgrade-drill" disabled>
+            <span>
+              <span class="action-title" id="drill-name">升级钻头</span>
+              <span class="action-detail" id="drill-detail">钻速 1.0 → 1.6 米/秒</span>
+            </span>
+            <span class="action-cost" id="drill-cost">20 普通矿石</span>
+          </button>
+          <button type="button" class="action" id="upgrade-sorter" disabled>
+            <span>
+              <span class="action-title" id="sorter-name">加装分选机</span>
+              <span class="action-detail" id="sorter-detail">普通矿石 10 → 18 份/批</span>
+            </span>
+            <span class="action-cost" id="sorter-cost">20 普通矿石</span>
+          </button>
+        </div>
+        <p id="upgrade-notice" class="action-notice" role="status"></p>
+      </section>
+
+      <section class="panel production" aria-labelledby="production-title">
+        <div class="panel-heading">
+          <h2 id="production-title">生产线</h2>
+          <span class="production-label" id="production-label">100 米解锁</span>
+        </div>
+        <p class="production-locked" id="production-locked">进入铜矿层后，可以加工零件、建造采矿站。</p>
+        <div class="actions" id="production-actions" hidden>
+          <button type="button" class="action" id="processor">
+            <span>
+              <span class="action-title" id="processor-label">启动铜矿加工</span>
+              <span class="action-detail" id="processor-detail"></span>
+            </span>
+            <span class="action-cost" id="processor-status">待启动</span>
+          </button>
+          <button type="button" class="action" id="build-mine" disabled>
+            <span>
+              <span class="action-title" id="mine-label">建造采矿站</span>
+              <span class="action-detail" id="mine-detail"></span>
+            </span>
+            <span class="action-cost" id="mine-cost">2 零件</span>
+          </button>
+        </div>
+        <p id="production-notice" class="action-notice" role="status"></p>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
